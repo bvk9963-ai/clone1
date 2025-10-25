@@ -1,6 +1,5 @@
 import React, { useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls } from '@react-three/drei';
 
 function RotatingBox() {
   const meshRef = useRef();
@@ -22,11 +21,10 @@ function RotatingBox() {
 
 const TestScene = () => {
   return (
-    <Canvas camera={{ position: [0, 0, 5], fov: 50 }} style={{ background: 'transparent' }}>
+    <Canvas camera={{ position: [0, 0, 5], fov: 50 }} style={{ background: 'transparent', width: '100%', height: '100%' }}>
       <ambientLight intensity={0.5} />
       <pointLight position={[10, 10, 10]} />
       <RotatingBox />
-      <OrbitControls />
     </Canvas>
   );
 };
