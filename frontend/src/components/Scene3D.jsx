@@ -149,7 +149,7 @@ function Triangle({ quaternion, roughness, noiseScale, color }) {
   });
 
   return (
-    <>
+    <group>
       <mesh ref={meshRef}>
         <tetrahedronGeometry args={[2, 0]} />
         <shaderMaterial
@@ -164,7 +164,7 @@ function Triangle({ quaternion, roughness, noiseScale, color }) {
         <tetrahedronGeometry args={[2.01, 0]} />
         <meshBasicMaterial color="#ffffff" wireframe opacity={0.2} transparent />
       </mesh>
-    </>
+    </group>
   );
 }
 
