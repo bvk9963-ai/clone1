@@ -3,7 +3,7 @@ import "./App.css";
 import * as THREE from 'three';
 import LoadingScreen from "./components/LoadingScreen";
 import Navigation from "./components/Navigation";
-import Scene3D from "./components/Scene3D";
+import TestScene from "./components/TestScene";
 import QuaternionControl from "./components/QuaternionControl";
 import MaterialControls from "./components/MaterialControls";
 import NewsPanel from "./components/NewsPanel";
@@ -43,7 +43,7 @@ function App() {
       {isLoading && <LoadingScreen onLoadComplete={handleLoadComplete} />}
       
       {!isLoading && (
-        <>
+        <React.Fragment>
           <div className="grid-background" />
           
           <Navigation />
@@ -53,12 +53,7 @@ function App() {
           </div>
           
           <div className="scene-container">
-            <Scene3D 
-              quaternion={quaternion}
-              roughness={roughness}
-              noiseScale={noiseScale}
-              color={color}
-            />
+            <TestScene />
           </div>
           
           <QuaternionControl
@@ -77,7 +72,7 @@ function App() {
           />
           
           <NewsPanel />
-        </>
+        </React.Fragment>
       )}
     </div>
   );
